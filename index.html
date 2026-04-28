@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0A5C47">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="English Insano">
+<title>English Insano</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --g:#1AAE78;--gd:#0A5C47;--gl:#DFF4EC;
+  --b:#3A8FE8;--bl:#E5F1FC;
+  --r:#D9592C;--rl:#FDEEE8;
+  --p:#7B74E0;--pl:#EDECFD;
+  --y:#C07B10;--yl:#FDF0D8;
+  --bg:#F5F4F0;--card:#FFF;
+  --t:#181818;--t2:#5A5A58;--t3:#A0A09A;
+  --bd:rgba(0,0,0,.08);
+  --sh:0 2px 16px rgba(0,0,0,.07);
+  --rad:18px;--rads:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:-apple-system,"SF Pro Display","Segoe UI",sans-serif;background:var(--bg);color:var(--t)}
+.screen{position:fixed;top:0;left:0;right:0;bottom:64px;overflow-y:auto;overflow-x:hidden;display:none;padding-bottom:24px;-webkit-overflow-scrolling:touch}
+.screen.active{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:var(--card);border-top:.5px solid var(--bd);display:flex;z-index:200;box-shadow:0 -1px 20px rgba(0,0,0,.06)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:none;color:var(--t3);font-size:10px;font-weight:600;cursor:pointer;transition:color .15s;padding:6px 0}
+.nav-btn.active{color:var(--gd)}
+.nav-btn svg{width:24px;height:24px;stroke-width:1.8}
+.hdr{background:linear-gradient(160deg,#0A5C47 0%,#1AAE78 100%);color:#fff;padding:52px 20px 22px;overflow:hidden;position:relative}
+.hdr::after{content:"";position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hdr-title{font-size:26px;font-weight:800;letter-spacing:-.6px}
+.hdr-sub{font-size:13px;opacity:.75;margin-top:3px}
+.hdr-row{display:flex;justify-content:space-between;align-items:flex-start}
+.chip{background:rgba(255,255,255,.18);border-radius:20px;padding:5px 13px;font-size:12px;font-weight:700;border:.5px solid rgba(255,255,255,.25)}
+.sec{padding:0 16px;margin-top:18px}
+.sec-title{font-size:11px;font-weight:700;color:var(--t3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.card{background:var(--card);border-radius:var(--rad);padding:16px;margin-bottom:10px;box-shadow:var(--sh);border:.5px solid var(--bd)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.sbox{background:var(--card);border-radius:var(--rads);padding:13px 10px;text-align:center;box-shadow:var(--sh);border:.5px solid var(--bd)}
+.sval{font-size:24px;font-weight:800;color:var(--gd);letter-spacing:-.5px}
+.slbl{font-size:10px;color:var(--t3);margin-top:2px;font-weight:600}
+.prow{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.plbl{font-size:13px;color:var(--t2);font-weight:500}
+.ppct{font-size:13px;font-weight:800;color:var(--gd)}
+.pbar{background:var(--bg);border-radius:99px;height:8px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--g),#20C07E);border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.blk{display:flex;gap:12px;align-items:flex-start;padding:14px;background:var(--card);border-radius:var(--rad);margin-bottom:8px;box-shadow:var(--sh);border:.5px solid var(--bd);cursor:pointer;transition:transform .12s,opacity .2s;position:relative;-webkit-user-select:none;user-select:none}
+.blk:active{transform:scale(.975)}
+.blk.done{opacity:.4}
+.blk.done .btitle{text-decoration:line-through}
+.bicon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.bbody{flex:1;min-width:0}
+.btime{font-size:11px;color:var(--t3);margin-bottom:2px;font-weight:600}
+.btitle{font-size:15px;font-weight:700;color:var(--t);margin-bottom:3px}
+.bdesc{font-size:12px;color:var(--t2);line-height:1.55}
+.btag{display:inline-block;font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;margin-top:7px}
+.bacts{position:absolute;top:12px;right:12px;display:flex;gap:6px;align-items:center}
+.btimerbtn{width:30px;height:30px;border-radius:50%;border:none;background:var(--gl);color:var(--gd);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bcheck{width:26px;height:26px;border-radius:50%;border:2px solid var(--bd);background:transparent;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.blk.done .bcheck{background:var(--g);border-color:var(--g)}
+.bcheck-dot{width:10px;height:10px;border-radius:50%;background:transparent}
+.blk.done .bcheck-dot{background:#fff}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;display:none;align-items:flex-end}
+.modal-bg.show{display:flex}
+.modal-sheet{background:var(--card);border-radius:24px 24px 0 0;padding:28px 24px 40px;width:100%}
+.modal-handle{width:36px;height:4px;background:var(--bd);border-radius:99px;margin:0 auto 24px}
+.tclock{font-size:68px;font-weight:800;letter-spacing:-3px;color:var(--gd);text-align:center;margin:16px 0 4px;font-variant-numeric:tabular-nums}
+.tlbl{font-size:14px;color:var(--t3);font-weight:600;text-align:center;margin-bottom:20px}
+.tbtns{display:flex;gap:12px;margin-top:16px}
+.tbtn{flex:1;padding:15px;border:none;border-radius:var(--rads);font-size:16px;font-weight:700;cursor:pointer}
+.tbtn.p{background:var(--gd);color:#fff}
+.tbtn.s{background:var(--bg);color:var(--t2)}
+.tinfo{background:var(--bg);border-radius:var(--rads);padding:14px;margin-bottom:16px;font-size:13px;color:var(--t2);line-height:1.6}
+.ring{position:fixed;inset:0;background:linear-gradient(160deg,#0A5C47,#1AAE78);z-index:500;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.ring.show{display:flex}
+.rtime{font-size:80px;font-weight:900;color:#fff;letter-spacing:-4px;margin:12px 0 4px}
+.rtitle{font-size:20px;color:rgba(255,255,255,.85);font-weight:700;text-align:center}
+.rwhat{background:rgba(255,255,255,.15);border-radius:16px;padding:18px 22px;margin:20px 0;width:100%;font-size:13px;color:#fff;line-height:1.75;text-align:left}
+.rdismiss{background:#fff;color:var(--gd);border:none;border-radius:50px;padding:16px 0;font-size:17px;font-weight:800;cursor:pointer;width:100%;margin-bottom:12px}
+.rsnooze{background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:50px;padding:14px 0;font-size:15px;font-weight:600;cursor:pointer;width:100%}
+.aitem{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:.5px solid var(--bd)}
+.aitem:last-child{border-bottom:none}
+.abig{font-size:34px;font-weight:800;letter-spacing:-1.5px;color:var(--t)}
+.asub{font-size:13px;color:var(--t2);margin-top:2px}
+.adur{font-size:11px;color:var(--t3);margin-top:2px;font-weight:600}
+.tog{width:52px;height:30px;border-radius:99px;background:#D8D8D2;border:none;cursor:pointer;position:relative;transition:background .25s;flex-shrink:0}
+.tog.on{background:var(--g)}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.25);transition:transform .25s}
+.tog.on::after{transform:translateX(22px)}
+.ibanner{background:linear-gradient(135deg,var(--gd),var(--g));border-radius:var(--rad);padding:18px;margin-bottom:10px;color:#fff;display:flex;align-items:center;gap:14px}
+.ibtn{background:#fff;color:var(--gd);border:none;border-radius:var(--rads);padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px;width:100%}
+.mcard{background:var(--card);border-radius:var(--rad);padding:16px;margin-bottom:10px;box-shadow:var(--sh);border:.5px solid var(--bd)}
+.mhdr{display:flex;align-items:center;gap:12px;cursor:pointer}
+.mbadge{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex-shrink:0}
+.mname{font-size:15px;font-weight:700;color:var(--t)}
+.mfocus{font-size:12px;color:var(--t2);margin-top:3px;line-height:1.45}
+.marrow{font-size:18px;color:var(--t3);transition:transform .2s;flex-shrink:0;margin-left:auto}
+.marrow.o{transform:rotate(90deg)}
+.mtasks{margin-top:14px;border-top:.5px solid var(--bd);padding-top:12px;display:none}
+.mtasks.o{display:block}
+.titem{display:flex;gap:10px;padding:6px 0;font-size:13px;color:var(--t2);border-bottom:.5px solid var(--bd);align-items:flex-start;line-height:1.5}
+.titem:last-child{border-bottom:none}
+.tic{font-size:15px;flex-shrink:0;margin-top:1px}
+.cbanner{background:linear-gradient(90deg,var(--gl),#c7f0df);border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700;color:var(--gd);margin-top:4px;display:inline-block}
+.nentry{background:var(--card);border-radius:var(--rad);padding:14px;margin-bottom:8px;box-shadow:var(--sh);border:.5px solid var(--bd)}
+.ndate{font-size:11px;font-weight:700;color:var(--t3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.ntext{font-size:14px;color:var(--t2);line-height:1.6;white-space:pre-wrap;word-break:break-word}
+textarea{width:100%;border:1.5px solid var(--bd);border-radius:var(--rads);padding:13px;font-size:14px;color:var(--t);background:var(--card);resize:none;font-family:inherit;outline:none;line-height:1.6;transition:border .2s}
+textarea:focus{border-color:var(--g)}
+.savebtn{background:var(--gd);color:#fff;border:none;border-radius:var(--rads);padding:13px;font-size:15px;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
+.wbrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:.5px solid var(--bd)}
+.wbrow:last-child{border-bottom:none}
+.wday{font-size:12px;color:var(--t3);min-width:26px;font-weight:600}
+.wbwrap{flex:1;background:var(--bg);border-radius:99px;height:8px;overflow:hidden}
+.wbfill{height:100%;background:linear-gradient(90deg,var(--g),#20C07E);border-radius:99px;transition:width .5s}
+.wpct{font-size:12px;font-weight:700;color:var(--gd);min-width:30px;text-align:right}
+.resetbtn{width:100%;padding:14px;background:none;border:1.5px solid var(--bd);border-radius:var(--rads);color:var(--t3);font-size:14px;cursor:pointer;font-weight:600;margin-top:4px}
+.empty{text-align:center;padding:48px 20px;color:var(--t3);font-size:14px;line-height:1.6}
+.tf{background:var(--rl);color:var(--r)}
+.te{background:var(--bl);color:var(--b)}
+.tl{background:var(--pl);color:var(--p)}
+.tw{background:var(--gl);color:var(--gd)}
+.tv{background:var(--yl);color:var(--y)}
+.if{background:var(--rl)}
+.ie{background:var(--bl)}
+.il{background:var(--pl)}
+.iw{background:var(--gl)}
+.iv{background:var(--yl)}
+</style>
+</head>
+<body>
+
+<div class="ring" id="ringScreen">
+  <div style="font-size:52px;animation:pulse 1.5s ease-in-out infinite">⏰</div>
+  <div class="rtime" id="ringTime">05:20</div>
+  <div class="rtitle" id="ringTitle">Hora de estudar!</div>
+  <div class="rwhat" id="ringWhat"></div>
+  <button class="rdismiss" onclick="dismissRing()">Dispensar</button>
+  <button class="rsnooze" onclick="snoozeRing()">Soneca — 10 minutos</button>
+</div>
+
+<div class="modal-bg" id="timerModal" onclick="bgClose(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div style="font-size:15px;font-weight:800;color:var(--t)" id="tTitle">Estudando</div>
+    <div class="tinfo" id="tDesc" style="margin-top:10px">—</div>
+    <div class="tclock" id="tClock">00:00</div>
+    <div class="tlbl" id="tLbl">de 60:00</div>
+    <div class="pbar"><div class="pfill" id="tBar" style="width:0%"></div></div>
+    <div class="tbtns">
+      <button class="tbtn s" onclick="closeTimer()">Fechar</button>
+      <button class="tbtn p" id="tBtn" onclick="toggleTimer()">Iniciar</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen active" id="screen-home">
+  <div class="hdr">
+    <div class="hdr-row">
+      <div><div class="hdr-title">English Insano</div><div class="hdr-sub" id="hDate">—</div></div>
+      <div class="chip" id="hPhase">Fase 1</div>
+    </div>
+  </div>
+  <div class="sec" style="margin-top:20px">
+    <div class="sgrid">
+      <div class="sbox"><div class="sval" id="hStreak">0</div><div class="slbl">Sequencia</div></div>
+      <div class="sbox"><div class="sval" id="hDone">0/7</div><div class="slbl">Blocos hoje</div></div>
+      <div class="sbox"><div class="sval" id="hDay">1</div><div class="slbl">Dia do ano</div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="prow"><span class="plbl">Progresso hoje</span><span class="ppct" id="hPct">0%</span></div>
+    <div class="pbar"><div class="pfill" id="hBar" style="width:0%"></div></div>
+  </div>
+  <div class="sec">
+    <div class="sec-title">Blocos de Hoje</div>
+    <div id="homeBlocks"></div>
+  </div>
+</div>
+
+<div class="screen" id="screen-alarm">
+  <div class="hdr">
+    <div class="hdr-title">Alarmes</div>
+    <div class="hdr-sub">Toque para ativar / desativar</div>
+  </div>
+  <div class="sec" style="margin-top:20px">
+    <div id="installBanner"></div>
+    <div class="card"><div id="alarmList"></div></div>
+    <div class="card" style="margin-top:4px">
+      <div style="font-size:13px;font-weight:700;color:var(--t2);margin-bottom:8px">Como ativar alarmes no Android</div>
+      <div style="font-size:12px;color:var(--t3);line-height:1.85">
+        <b>1.</b> Abra este app no <b>Chrome do Android</b><br>
+        <b>2.</b> Menu (3 pontos) &rarr; <b>"Adicionar a tela inicial"</b><br>
+        <b>3.</b> Instale — alarmes tocam com tela bloqueada<br>
+        <b>4.</b> Backup: adicione <b>05:20 · 15:00 · 20:00</b> no app Relogio
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-roadmap">
+  <div class="hdr">
+    <div class="hdr-title">Roadmap</div>
+    <div class="hdr-sub">12 meses — toque para expandir</div>
+  </div>
+  <div class="sec" style="margin-top:20px" id="roadmapList"></div>
+</div>
+
+<div class="screen" id="screen-notes">
+  <div class="hdr">
+    <div class="hdr-title">Diario</div>
+    <div class="hdr-sub">Escreva em ingles — todo dia</div>
+  </div>
+  <div class="sec" style="margin-top:20px">
+    <div class="card">
+      <div style="font-size:13px;font-weight:700;color:var(--t);margin-bottom:8px">Hoje — escreva em ingles</div>
+      <textarea id="noteInput" rows="6" placeholder="Today I studied... I feel... I learned that..."></textarea>
+      <button class="savebtn" onclick="saveNote()">Salvar nota</button>
+    </div>
+    <div class="sec-title" style="margin-top:16px;padding:0">Entradas anteriores</div>
+    <div id="notesList"></div>
+  </div>
+</div>
+
+<div class="screen" id="screen-stats">
+  <div class="hdr">
+    <div class="hdr-title">Progresso</div>
+    <div class="hdr-sub">Sua jornada de 12 meses</div>
+  </div>
+  <div class="sec" style="margin-top:20px">
+    <div class="sgrid">
+      <div class="sbox"><div class="sval" id="sStreak">0</div><div class="slbl">Sequencia</div></div>
+      <div class="sbox"><div class="sval" id="sTotal">0</div><div class="slbl">Total blocos</div></div>
+      <div class="sbox"><div class="sval" id="sHours">0h</div><div class="slbl">Horas estud.</div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-title">Ano em andamento</div>
+    <div class="card">
+      <div class="prow"><span class="plbl" id="sPhLbl">Fase 1</span><span class="ppct" id="sPhPct">0%</span></div>
+      <div class="pbar"><div class="pfill" id="sPhBar" style="width:0%"></div></div>
+      <div style="margin-top:14px">
+        <div class="prow"><span class="plbl">Ano completo</span><span class="ppct" id="sYrPct">0%</span></div>
+        <div class="pbar"><div class="pfill" id="sYrBar" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-title">Ultimos 7 dias</div>
+    <div class="card" id="weekHist"></div>
+  </div>
+  <div class="sec">
+    <div class="sec-title">Habilidades hoje</div>
+    <div class="card" id="skillBars"></div>
+  </div>
+  <div class="sec" style="margin-bottom:24px">
+    <button class="resetbtn" onclick="resetAll()">Resetar tudo</button>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="goTo('home',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>Hoje
+  </button>
+  <button class="nav-btn" onclick="goTo('alarm',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6M22 6l-3-3"/></svg>Alarmes
+  </button>
+  <button class="nav-btn" onclick="goTo('roadmap',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l6-6 4 4 8-8"/></svg>Roadmap
+  </button>
+  <button class="nav-btn" onclick="goTo('notes',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Diario
+  </button>
+  <button class="nav-btn" onclick="goTo('stats',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="6" height="18"/><rect x="9" y="8" width="6" height="13"/><rect x="16" y="13" width="6" height="8"/></svg>Stats
+  </button>
+</nav>
+
+<style>
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+</style>
+
+<script>
+var BLOCKS=[
+  {id:"b1",time:"05:20",end:"06:20",mins:60,title:"Gramatica + Vocab",tag:"vocab",ic:"iv",tc:"tv",em:"📖",p1:"English Grammar in Use: 1 unidade (30min). Anki: 15 cards novos em frases completas (30min). Nao pula nem uma.",p2:"Noticias BBC ou Guardian. Le 2 artigos sem traduzir. Anki: collocations e phrasal verbs.",p3:"Livro completo em ingles. 30 paginas por sessao. Meta: 1 livro a cada 3 semanas."},
+  {id:"b2",time:"15:00",end:"16:00",mins:60,title:"Listening Intensivo",tag:"escuta",ic:"ie",tc:"te",em:"🎧",p1:"BBC 6 Minute English. Escuta 3x: livre, anotando, com transcript. Repete trechos dificeis.",p2:"TED Talks sem legenda. Podcasts nativos: How I Built This, Freakonomics.",p3:"Stand-up comedy sem legenda. Podcasts densos. Varia sotaques toda semana."},
+  {id:"b3",time:"16:00",end:"16:45",mins:45,title:"Shadowing + Pronuncia",tag:"fala",ic:"if",tc:"tf",em:"🗣️",p1:"Pega o audio do listening. Repete imitando entonacao e ritmo. Grave e compare. 1 video Rachel's English.",p2:"Monologo gravado 5min (tema livre). Sessao iTalki 30min com nativo.",p3:"Conversacao com nativos sobre temas densos. Foca em soar natural."},
+  {id:"b4",time:"16:45",end:"18:15",mins:90,title:"Leitura Extensiva",tag:"leitura",ic:"il",tc:"tl",em:"📚",p1:"Graded readers A2 (mes 1-2) B1 (mes 3). 30 paginas. Sem dicionario durante.",p2:"Livro real em ingles. Sem versao portuguesa. 1 livro a cada 3 semanas.",p3:"Deep reading. Ficcao e nao-ficcao alternados. Aumenta velocidade."},
+  {id:"b5",time:"18:15",end:"19:00",mins:45,title:"Escrita Diaria",tag:"escrita",ic:"iw",tc:"tw",em:"✍️",p1:"Diario: 15 linhas tema livre. Sem tradutor. Grammarly so no final.",p2:"Texto de opiniao 300+ palavras ou e-mail profissional.",p3:"Escrita criativa com voz propria. Posts, threads, historias."},
+  {id:"b6",time:"20:00",end:"21:30",mins:90,title:"Serie / Filme",tag:"escuta",ic:"ie",tc:"te",em:"📺",p1:"Netflix + Language Reactor. Legenda em ingles. Friends, Suits, The Office.",p2:"Serie com legenda EN. Mes 5: tenta sem legenda. Nunca em portugues.",p3:"Filmes sem legenda. Varia: americano, britanico, australiano."},
+  {id:"b7",time:"21:30",end:"22:00",mins:30,title:"Rachel's English",tag:"fala",ic:"if",tc:"tf",em:"🎙️",p1:"Rachel's English: 1 video de pronuncia. Repete em voz alta.",p2:"YouGlish: 10 palavras novas em contexto com audio nativo.",p3:"Imita comediantes e YouTubers nativos. Rouba expressoes."},
+];
+
+var ADATA=[
+  {id:"a1",time:"05:20",lbl:"Bloco 1 — Manha",sub:"Gramatica + Vocab",dur:"1 hora",bids:["b1"]},
+  {id:"a2",time:"15:00",lbl:"Bloco 2 — Tarde",sub:"Listening · Shadowing · Leitura · Escrita",dur:"4 horas",bids:["b2","b3","b4","b5"]},
+  {id:"a3",time:"20:00",lbl:"Bloco 3 — Noite",sub:"Serie · Pronuncia",dur:"2 horas",bids:["b6","b7"]},
+];
+
+var RMAP=[
+  {m:1,ph:"Fase 1",c:"var(--g)",bg:"var(--gl)",pc:"var(--gd)",focus:"Gramatica base + 500 palavras + ouvido treinado",tasks:[{i:"📖",t:"Murphy: unidades 1-30"},{i:"🃏",t:"Anki: 15 palavras/dia em frases"},{i:"🎧",t:"BBC 6 Minute English diario"},{i:"📚",t:"Graded reader A2 — 1o livro"},{i:"✍️",t:"Diario em ingles: 10 linhas/dia"},{i:"🎙️",t:"Rachel's English: sons basicos"}]},
+  {m:2,ph:"Fase 1",c:"var(--g)",bg:"var(--gl)",pc:"var(--gd)",focus:"Pronuncia + shadowing + leitura sem dicionario",tasks:[{i:"📖",t:"Murphy: unidades 31-60"},{i:"🗣️",t:"Shadowing com BBC diario"},{i:"🎙️",t:"Rachel's: vowel sounds + linked speech"},{i:"📚",t:"Graded reader A2 — 2o livro"},{i:"✍️",t:"Diario: 15 linhas + descreva uma foto"},{i:"🃏",t:"Anki: primeiros phrasal verbs"}]},
+  {m:3,ph:"Fase 1",c:"var(--g)",bg:"var(--gl)",pc:"var(--gd)",focus:"Primeira conversa real — iTalki + 1000 palavras ativas",tasks:[{i:"📖",t:"Murphy: unidades 61-90"},{i:"💬",t:"1a sessao iTalki — faz mesmo assim"},{i:"📚",t:"Graded reader B1 — 1o livro intermediario"},{i:"🃏",t:"Anki: collocations (make a decision)"},{i:"✍️",t:"Escreve um e-mail simples em ingles"},{i:"📺",t:"Serie legenda EN: Friends ou The Office"}]},
+  {m:4,ph:"Fase 2",c:"var(--b)",bg:"var(--bl)",pc:"var(--b)",focus:"Imersao: muda tudo para ingles — celular e apps",tasks:[{i:"📱",t:"Muda idioma do celular para ingles"},{i:"🗣️",t:"iTalki 2x/semana com nativo"},{i:"📰",t:"BBC News: 2 artigos/dia sem traduzir"},{i:"🎧",t:"TED Talks sem legenda"},{i:"✍️",t:"Texto de opiniao — 200 palavras min"},{i:"📚",t:"1o livro real sem versao portuguesa"}]},
+  {m:5,ph:"Fase 2",c:"var(--b)",bg:"var(--bl)",pc:"var(--b)",focus:"Serie sem legenda + phrasal verbs + monologos gravados",tasks:[{i:"📺",t:"Serie legenda EN. Tenta sem legenda em eps"},{i:"🗣️",t:"Monologo gravado 5min — diario"},{i:"📖",t:"Phrasal verbs: 5/dia com Anki"},{i:"📚",t:"2o livro real em ingles"},{i:"💬",t:"iTalki: debate tema polemico"},{i:"🃏",t:"Anki: expressoes idiomaticas em contexto"}]},
+  {m:6,ph:"Fase 2",c:"var(--b)",bg:"var(--bl)",pc:"var(--b)",focus:"Pensar em ingles antes do portugues",tasks:[{i:"🧠",t:"Formula em ingles antes de portugues"},{i:"✍️",t:"Redacao de 400 palavras — tema livre"},{i:"🎧",t:"How I Built This — episodio completo"},{i:"💬",t:"iTalki 3x/semana"},{i:"📚",t:"3o livro — genero que te interessa"},{i:"📺",t:"Serie sem legenda portuguesa"}]},
+  {m:7,ph:"Fase 2",c:"var(--b)",bg:"var(--bl)",pc:"var(--b)",focus:"Velocidade de leitura + idioms + vocabulario B2",tasks:[{i:"⚡",t:"Leitura: menos pausas, mais velocidade"},{i:"🗣️",t:"Idioms: 5 expressoes novas/dia"},{i:"📺",t:"Qualquer serie sem legenda nenhuma"},{i:"✍️",t:"E-mail profissional com linguagem formal"},{i:"💬",t:"iTalki: negocios ou tecnologia"},{i:"🃏",t:"Anki: vocabulario B2-C1"}]},
+  {m:8,ph:"Fase 3",c:"var(--r)",bg:"var(--rl)",pc:"var(--r)",focus:"Naturalidade: como nativos realmente falam",tasks:[{i:"😂",t:"Stand-up comedy sem legenda — Dave Chappelle"},{i:"🗣️",t:"Imita expressoes e timing dos nativos"},{i:"📚",t:"Atomic Habits ou Sapiens em ingles"},{i:"💬",t:"iTalki: debate com opiniao propria"},{i:"✍️",t:"Escreve como voce fala — nao como o livro"},{i:"🎧",t:"Freakonomics Radio — episodio/dia"}]},
+  {m:9,ph:"Fase 3",c:"var(--r)",bg:"var(--rl)",pc:"var(--r)",focus:"Sotaques variados + girias + humor",tasks:[{i:"🌍",t:"Varia: americano, britanico, australiano"},{i:"😄",t:"Aprende girias de cada regiao"},{i:"🎙️",t:"Grava monologos e analisa o progresso"},{i:"📚",t:"Livro de ficcao — genero livre"},{i:"💬",t:"iTalki: sessao com americano E britanico"},{i:"😂",t:"Ali Wong e John Mulaney"}]},
+  {m:10,ph:"Fase 3",c:"var(--r)",bg:"var(--rl)",pc:"var(--r)",focus:"Ingles profissional: apresentacoes e entrevistas",tasks:[{i:"👔",t:"Apresentacao profissional de 10 slides EN"},{i:"🗣️",t:"iTalki: simula entrevista de emprego EN"},{i:"📰",t:"The Economist ou Wired — artigo inteiro"},{i:"🎧",t:"Lex Fridman — episodios longos 2h+"},{i:"✍️",t:"Thread de 10 posts sobre tema tecnico"},{i:"💬",t:"Debate politica ou filosofia com nativo"}]},
+  {m:11,ph:"Fase 3",c:"var(--r)",bg:"var(--rl)",pc:"var(--r)",focus:"Consolidacao: fecha todas as lacunas restantes",tasks:[{i:"🔍",t:"Identifica pontos fracos e ataca"},{i:"💬",t:"iTalki 4x/semana — intensidade maxima"},{i:"😂",t:"Entende piadas sem explicacao = fluente"},{i:"📚",t:"4o ou 5o livro do ano"},{i:"✍️",t:"Ensaio 800 palavras sobre tema complexo"},{i:"🎧",t:"Podcast na sua area profissional"}]},
+  {m:12,ph:"Fase 3",c:"var(--r)",bg:"var(--rl)",pc:"var(--r)",focus:"Voce fala ingles. Manutencao e expansao.",tasks:[{i:"🏆",t:"Filmes sem legenda — qualquer coisa"},{i:"🌍",t:"Amizades com nativos online"},{i:"✍️",t:"Escreve qualquer coisa com voz propria"},{i:"🎯",t:"Proximo objetivo: IELTS, trabalho, viagem"},{i:"🔥",t:"Voce chegou. Agora e manutencao."},{i:"📅",t:"Ingles virou ferramenta, nao objetivo"}]},
+];
+
+var S={};try{S=JSON.parse(localStorage.getItem("ei3")||"{}")}catch(e){}
+function sv(){localStorage.setItem("ei3",JSON.stringify(S))}
+function tod(){return new Date().toISOString().split("T")[0]}
+function sd(){if(!S.start){S.start=tod();sv()}return S.start}
+function dn(){return Math.max(1,Math.floor((new Date(tod())-new Date(sd()))/86400000)+1)}
+function ph(){var d=dn();if(d<=90)return{n:1,lbl:"Fase 1 — Fundacao",s:1,e:90};if(d<=210)return{n:2,lbl:"Fase 2 — Imersao",s:91,e:210};return{n:3,lbl:"Fase 3 — Fluencia",s:211,e:365}}
+function cm(){return Math.min(12,Math.ceil(dn()/30))}
+function tdone(){if(!S.done)S.done={};if(!S.done[tod()])S.done[tod()]=[];return S.done[tod()]}
+function aon(id){if(!S.al)S.al={a1:true,a2:true,a3:true};return S.al[id]!==false}
+function getStreak(){return(S.streak&&S.streak.c)||0}
+function calcStreak(){var d=tdone();if(d.length<BLOCKS.length)return;if(!S.streak)S.streak={c:0,l:""};if(S.streak.l===tod())return;var y=new Date();y.setDate(y.getDate()-1);var ys=y.toISOString().split("T")[0];if(S.streak.l===ys||S.streak.l==="")S.streak.c++;else S.streak.c=1;S.streak.l=tod()}
+function toggleDone(id){var d=tdone(),i=d.indexOf(id);if(i===-1)d.push(id);else d.splice(i,1);calcStreak();sv();renderHome();renderStats()}
+
+/* TIMER */
+var tBlock=null,tSecs=0,tTotal=0,tRun=false,tInt=null;
+function openTimer(b){tBlock=b;tTotal=b.mins*60;tSecs=0;tRun=false;clearInterval(tInt);var pk="p"+ph().n;document.getElementById("tTitle").textContent=b.em+" "+b.title;document.getElementById("tDesc").textContent=b[pk]||b.p1;document.getElementById("tBtn").textContent="Iniciar";updTimer();document.getElementById("timerModal").classList.add("show")}
+function updTimer(){var r=tTotal-tSecs,m=String(Math.floor(r/60)).padStart(2,"0"),s=String(r%60).padStart(2,"0");document.getElementById("tClock").textContent=m+":"+s;document.getElementById("tLbl").textContent="de "+String(Math.floor(tTotal/60)).padStart(2,"0")+":00";document.getElementById("tBar").style.width=Math.min(100,tSecs/tTotal*100)+"%"}
+function toggleTimer(){tRun=!tRun;document.getElementById("tBtn").textContent=tRun?"Pausar":"Continuar";if(tRun){tInt=setInterval(function(){tSecs++;updTimer();if(tSecs>=tTotal){clearInterval(tInt);tRun=false;document.getElementById("tBtn").textContent="Concluido!";beep(880,0);beep(1100,0.3);beep(1320,0.6);if(tdone().indexOf(tBlock.id)===-1)toggleDone(tBlock.id)}},1000)}else clearInterval(tInt)}
+function closeTimer(){clearInterval(tInt);tRun=false;document.getElementById("timerModal").classList.remove("show")}
+function bgClose(e){if(e.target===document.getElementById("timerModal"))closeTimer()}
+
+/* AUDIO */
+function beep(freq,delay){try{var ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=freq;o.type="sine";var t=ctx.currentTime+(delay||0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.4,t+0.05);g.gain.exponentialRampToValueAtTime(0.001,t+0.4);o.start(t);o.stop(t+0.5)}catch(e){}}
+
+/* ALARMS */
+var snz=null;
+function ringAlarm(a){var pk="p"+ph().n;var what=a.bids.map(function(bid){var b=BLOCKS.find(function(x){return x.id===bid});return b?b.em+" <b>"+b.title+"</b><br><span style='font-size:12px;opacity:.8'>"+b[pk]+"</span>":""}).filter(Boolean).join("<br><br>");document.getElementById("ringTime").textContent=a.time;document.getElementById("ringTitle").textContent=a.lbl;document.getElementById("ringWhat").innerHTML=what;document.getElementById("ringScreen").classList.add("show");[0,.35,.7,1.1,1.45,1.8].forEach(function(d,i){beep(i%2===0?880:660,d)});try{if(Notification.permission==="granted")new Notification("English Insano",{body:a.lbl,icon:"icons/icon-192.png"})}catch(e){}}
+function dismissRing(){document.getElementById("ringScreen").classList.remove("show");snz=null}
+function snoozeRing(){document.getElementById("ringScreen").classList.remove("show");snz=Date.now()+600000}
+setInterval(function(){if(snz&&Date.now()<snz)return;var now=new Date();if(now.getSeconds()>8)return;var hm=now.toTimeString().slice(0,5);ADATA.forEach(function(a){if(aon(a.id)&&a.time===hm)ringAlarm(a)})},5000);
+
+/* NOTES */
+function saveNote(){var t=document.getElementById("noteInput").value.trim();if(!t)return;if(!S.notes)S.notes=[];S.notes.unshift({d:tod(),t:t});if(S.notes.length>100)S.notes=S.notes.slice(0,100);document.getElementById("noteInput").value="";sv();renderNotes()}
+function renderNotes(){var el=document.getElementById("notesList");if(!el)return;if(!S.notes||!S.notes.length){el.innerHTML='<div class="empty">Sem entradas ainda.<br>Escreva em ingles todo dia!</div>';return}el.innerHTML=S.notes.map(function(n){var d=new Date(n.d+"T12:00:00");var ds=d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});return'<div class="nentry"><div class="ndate">'+ds+'</div><div class="ntext">'+n.t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</div></div>'}).join("")}
+
+/* RENDER HOME */
+function renderHome() {
+  var d = tdone(),
+      p = ph(),
+      pk = "p" + p.n,
+      dateStr = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+
+  document.getElementById("hDate").textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+  document.getElementById("hPhase").textContent = p.lbl;
+  document.getElementById("hStreak").textContent = getStreak();
+  document.getElementById("hDone").textContent = d.length + "/" + BLOCKS.length;
+  document.getElementById("hDay").textContent = dn();
+
+  var pct = Math.round(d.length / BLOCKS.length * 100);
+  document.getElementById("hPct").textContent = pct + "%";
+  document.getElementById("hBar").style.width = pct + "%";
+
+  var c = document.getElementById("homeBlocks");
+  c.innerHTML = "";
+
+  BLOCKS.forEach(function(b) {
+    var done = d.indexOf(b.id) !== -1;
+    var div = document.createElement("div");
+    div.className = "blk" + (done ? " done" : "");
+    
+    // corrigido: escape das aspas no toggleDone
+    div.innerHTML = `
+      <div class="bicon ${b.ic}">${b.em}</div>
+      <div class="bbody">
+        <div class="btime">${b.time} – ${b.end} · ${b.mins} min</div>
+        <div class="btitle">${b.title}</div>
+        <div class="bdesc">${b[pk]}</div>
+        <span class="btag ${b.tc}">${b.tag.charAt(0).toUpperCase() + b.tag.slice(1)}</span>
+      </div>
+      <div class="bacts">
+        <button class="btimerbtn" onclick="event.stopPropagation();openTimer(BLOCKS[${BLOCKS.indexOf(b)}])">⏱</button>
+        <div class="bcheck" onclick="event.stopPropagation();toggleDone('${b.id}')">
+          <div class="bcheck-dot"></div>
+        </div>
+      </div>
+    `;
+    
+    c.appendChild(div);
+  });
+}
+/* RENDER ALARMS */
+function renderAlarms() {
+  var ib = document.getElementById("installBanner");
+  if (window._di) {
+    ib.innerHTML = '<div class="ibanner"><div style="font-size:32px">📲</div><div><div style="font-size:15px;font-weight:800">Instalar como app</div><div style="font-size:12px;opacity:.8;margin-top:3px">Alarmes funcionam mesmo com tela bloqueada</div><button class="ibtn" onclick="instApp()">Instalar English Insano</button></div></div>';
+  } else {
+    ib.innerHTML = "";
+  }
+  
+  var c = document.getElementById("alarmList");
+  c.innerHTML = "";
+  
+  ADATA.forEach(function(a) {
+    var on = aon(a.id);
+    var div = document.createElement("div");
+    div.className = "aitem";
+    div.innerHTML = '<div><div class="abig">' + a.time + '</div><div class="asub">' + a.lbl + '</div><div class="adur">' + a.sub + " · " + a.dur + '</div></div><button class="tog ' + (on ? "on" : "") + '" onclick="toggleAlarm(\'' + a.id + '\')"></button>';
+    c.appendChild(div);
+  });
+}
+function toggleAlarm(id){if(!S.al)S.al={a1:true,a2:true,a3:true};S.al[id]=!S.al[id];sv();renderAlarms()}
+
+/* RENDER ROADMAP */
+function renderRoadmap() {
+  var c = document.getElementById("roadmapList");
+  if (!c) return;
+  c.innerHTML = "";
+  var cur = cm();
+  
+  RMAP.forEach(function(m, i) {
+    var isc = m.m === cur;
+    var isp = m.m < cur;
+    var div = document.createElement("div");
+    div.className = "mcard";
+    if (isc) div.style.border = "2px solid " + m.c;
+    
+    div.innerHTML = `
+      <div class="mhdr" onclick="togMonth(${i})">
+        <div class="mbadge" style="background:${m.bg};color:${m.pc}">${isp ? "✓" : (isc ? "▶" : m.m)}</div>
+        <div style="flex:1">
+          <div class="mname">Mes ${m.m} — ${m.ph}</div>
+          ${isc ? '<div class="cbanner">Voce esta aqui</div>' : ''}
+          <div class="mfocus">${m.focus}</div>
+        </div>
+        <div class="marrow ${isc ? "o" : ""}" id="marr-${i}">›</div>
+      </div>
+      <div class="mtasks ${isc ? "o" : ""}" id="mt-${i}">
+        ${m.tasks.map(function(t) {
+          return `<div class="titem"><span class="tic">${t.i}</span><span>${t.t}</span></div>`;
+        }).join("")}
+      </div>
+    `;
+    
+    c.appendChild(div);
+  });
+}
+function togMonth(i){document.getElementById("mt-"+i).classList.toggle("o");document.getElementById("marr-"+i).classList.toggle("o")}
+
+/* RENDER STATS */
+function renderStats(){document.getElementById("sStreak").textContent=getStreak();var tot=0;if(S.done)Object.values(S.done).forEach(function(d){tot+=d.length});document.getElementById("sTotal").textContent=tot;document.getElementById("sHours").textContent=Math.floor(tot*42/60)+"h";var p=ph(),d=dn();document.getElementById("sPhLbl").textContent=p.lbl;var pp=Math.min(100,Math.round((d-p.s)/(p.e-p.s)*100));document.getElementById("sPhPct").textContent=pp+"%";document.getElementById("sPhBar").style.width=pp+"%";var yp=Math.min(100,Math.round(d/365*100));document.getElementById("sYrPct").textContent=yp+"%";document.getElementById("sYrBar").style.width=yp+"%";var wh=document.getElementById("weekHist");wh.innerHTML="";for(var i=6;i>=0;i--){var dd=new Date();dd.setDate(dd.getDate()-i);var k=dd.toISOString().split("T")[0];var cnt=(S.done&&S.done[k])?S.done[k].length:0;var pct=Math.round(cnt/BLOCKS.length*100);var dn2=dd.toLocaleDateString("pt-BR",{weekday:"short"});var row=document.createElement("div");row.className="wbrow";row.innerHTML='<span class="wday">'+dn2+'</span><div class="wbwrap"><div class="wbfill" style="width:'+pct+'%"></div></div><span class="wpct">'+pct+"%</span>";wh.appendChild(row)}var sb=document.getElementById("skillBars"),done=tdone(),skMap={fala:0,escuta:0,leitura:0,escrita:0,vocab:0},totSk={fala:2,escuta:2,leitura:1,escrita:1,vocab:1};done.forEach(function(id){var b=BLOCKS.find(function(x){return x.id===id});if(b)skMap[b.tag]=(skMap[b.tag]||0)+1});sb.innerHTML=Object.entries(skMap).map(function(e){var tag=e[0],cnt=e[1];var pct=Math.round(cnt/(totSk[tag]||1)*100);return'<div style="margin-bottom:10px"><div class="prow"><span class="plbl" style="text-transform:capitalize">'+tag+'</span><span class="ppct">'+cnt+"/"+totSk[tag]+'</span></div><div class="pbar"><div class="pfill" style="width:'+pct+'%"></div></div></div>'}).join("")}
+
+function resetAll(){if(!confirm("Apagar todo o progresso?"))return;localStorage.removeItem("ei3");S={};renderAll()}
+
+/* NAV */
+function goTo(id,btn){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.remove("active")});document.getElementById("screen-"+id).classList.add("active");btn.classList.add("active");if(id==="roadmap")renderRoadmap();if(id==="notes")renderNotes();if(id==="stats")renderStats();if(id==="alarm")renderAlarms()}
+
+function renderAll(){renderHome();renderAlarms();renderStats()}
+
+/* PWA */
+window._di=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window._di=e;renderAlarms()});
+function instApp(){if(!window._di)return;window._di.prompt();window._di.userChoice.then(function(){window._di=null;renderAlarms()})}
+// Registro do Service Worker com suporte offline
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(registration => {
+        console.log('Service Worker registrado com sucesso:', registration.scope);
+        
+        // Verifica se há atualização disponível
+        registration.addEventListener('updatefound', () => {
+          const newWorker = registration.installing;
+          console.log('Novo Service Worker encontrado!');
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              console.log('Atualização disponível! Recarregue para atualizar.');
+            }
+          });
+        });
+      })
+      .catch(error => {
+        console.log('Falha no registro do Service Worker:', error);
+      });
+  });
+}
+
+// Mostra quando o app está pronto para offline
+window.addEventListener('load', () => {
+  if (navigator.serviceWorker.controller) {
+    console.log('App está rodando via Service Worker - funcionará offline!');
+  } else {
+    console.log('App rodando sem Service Worker - precisa de internet');
+  }
+});
+if("Notification" in window&&Notification.permission==="default")setTimeout(function(){Notification.requestPermission()},3000);
+
+renderAll();
+</script>
+</body>
+</html>
